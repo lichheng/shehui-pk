@@ -1,0 +1,8 @@
+node_modules/
+dist/
+tests/shots/
+shots-probe/
+_probe.mjs
+.DS_Store
+Thumbs.db
+*.log

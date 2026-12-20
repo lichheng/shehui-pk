@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="初中地理、历史、道德与法治（七至九年级上下册，2024–2026 新教材）单元核心知识点练习：单人闯关、双人同屏 PK、知识清单、错题本。纯静态网页，可离线使用。">
+  <meta name="theme-color" content="#f6f1e6">
+  <title>初中社会知识 PK · 地理 历史 道德与法治</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c4452f'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23fff' font-family='serif' font-weight='700'%3E社%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" class="app">
+
+  <!-- ================= 首页 ================= -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="hero-kicker">初中 · 社会学科复习</div>
+      <h1 class="hero-title">知识 <em>PK</em> 对战</h1>
+      <p class="hero-sub">地理 · 历史 · 道德与法治　七至九年级上下册</p>
+      <p class="hero-note" id="heroNote">依据 2024–2026 新教材单元编写 · 核心知识点清单 + 选择题</p>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+
+    <div class="mode-grid">
+      <button class="mode-card m-solo" id="btn-mode-solo" type="button">
+        <span class="mode-ico" id="ico-solo"></span>
+        <span class="mode-body">
+          <span class="mode-title">单人闯关</span>
+          <span class="mode-desc">选册选单元，逐题作答，即时看解析，答错自动进错题本</span>
+        </span>
+      </button>
+      <button class="mode-card m-pk" id="btn-mode-pk" type="button">
+        <span class="mode-ico" id="ico-pk"></span>
+        <span class="mode-body">
+          <span class="mode-title">双人同屏 PK</span>
+          <span class="mode-desc">同一台设备两人各占一侧，同题不同序，答对 +10 分</span>
+        </span>
+      </button>
+      <button class="mode-card m-bank" id="btn-open-bank" type="button">
+        <span class="mode-ico" id="ico-bank"></span>
+        <span class="mode-body">
+          <span class="mode-title">知识清单</span>
+          <span class="mode-desc">按单元背核心知识点，可搜索关键词，一键练本单元</span>
+        </span>
+      </button>
+      <button class="mode-card m-wrong" id="btn-open-wrong" type="button">
+        <span class="mode-ico" id="ico-wrong"></span>
+        <span class="mode-body">
+          <span class="mode-title">错题本 <span class="badge hidden" id="wrongBadge">0</span></span>
+          <span class="mode-desc">答错自动收录，重练答对即移出</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="card home-bank">
+      <div class="card-head">
+        <h2>题库范围</h2>
+        <button class="link-btn" id="btn-toggle-home-books" type="button">收起</button>
+      </div>
+      <div id="homeBooks" class="home-books"></div>
+    </div>
+
+    <div class="card note-card">
+      <div class="card-head">
+        <h2>题库说明与数据来源</h2>
+        <button class="link-btn" id="btn-toggle-note" type="button">展开</button>
+      </div>
+      <div id="homeNote" class="note-body hidden">
+        <ul>
+          <li><b>教材版本</b>：地理、历史、道德与法治均为<b>部编版</b>（即统编版，2024–2026 年修订；地理七上 2024、七下 2025、八上 2025、八下 2026）。每册单元名称与章节都对照了新教材目录。</li>
+          <li><b>命题依据</b>：每个单元先列“核心知识点”，再配 20 道以上选择题（全库 <b>6999 题</b>，16 册每册至少 410 题）；题干情境与考法参考近 5 年（2021–2026）全国中考与各地模拟题的高频考法（地理重读图与区域分析、历史重时空因果与史料、道法重情境判断与价值选择），不是任何试卷的原题。</li>
+          <li><b>题目来源</b>：① 九年级历史（上、下）与九年级道法（上）收录了原站 shehuipk 的全部可用题目（1356 题，题卡上以“原站·xxx”标签标注来源，部分题补全了解析与考点）；② 其余七、八年级各册、九年级道法（下）及上述三册的基础题为项目原创编写（1430 题）；③ 其余 4213 道为<b>组合型选择题</b>（题干给出 ①②③④ 四条陈述，选出正确或错误的组合），由各单元核心知识点与题目解析中的事实陈述重新组合、变式而成，适合二轮复习查漏补缺。本站仅作学习练习（非商业用途），收录题版权归原站及原作者所有。</li>
+          <li><b>每道题</b>都带考点、章节、答案与解析；难度分 1（基础）、2（提升）、3（挑战）三级。</li>
+          <li><b>隐私</b>：纯静态网页，不联网、不上传任何数据；错题本与统计只保存在本机浏览器。</li>
+          <li><b>纠错</b>：题目难免有疏漏，欢迎到 GitHub 仓库提交 Issue 或直接改 <code>data/books/*.json</code> 后发 PR。</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="foot-note">纯静态 · 无需登录 · 可离线 · 进度只保存在本机</p>
+  </section>
+
+  <!-- ================= 设置（单人 / PK 共用） ================= -->
+  <section id="view-setup" class="view hidden">
+    <div class="page-head">
+      <button class="back-btn" id="setupBack" type="button">← 返回</button>
+      <h2 id="setupTitle">单人闯关</h2>
+      <p class="muted" id="setupSub">先选书册，再挑单元，选好题数就可以开始</p>
+    </div>
+
+    <div id="setupPlayers" class="players hidden">
+      <div class="player-input p0">
+        <label for="pkNameA">玩家 A</label>
+        <input id="pkNameA" type="text" maxlength="8" placeholder="A同学" autocomplete="off">
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="player-input p1">
+        <label for="pkNameB">玩家 B</label>
+        <input id="pkNameB" type="text" maxlength="8" placeholder="B同学" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <div class="field-label"><span class="step">1</span>选书册
+          <button class="link-btn" id="btn-books-all" type="button">全选 16 册</button>
+          <button class="link-btn" id="btn-books-none" type="button">清空</button>
+        </div>
+        <div class="chips" id="setupSubjects"></div>
+        <div class="book-grid" id="setupBooks"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span class="step">2</span>选单元（只列出已选书册）
+          <button class="link-btn" id="btn-units-all" type="button">全选</button>
+          <button class="link-btn" id="btn-units-none" type="button">全不选</button>
+        </div>
+        <div class="unit-groups" id="setupUnits"></div>
+        <p class="empty-hint" id="setupEmptyHint">还没有选书册 —— 点上面的书册卡片，整册单元会自动勾上。</p>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span class="step">3</span>本轮题数</div>
+        <div class="seg" id="setupCounts"></div>
+      </div>
+
+      <div class="setup-foot">
+        <p class="pool-info" id="setupPool"></p>
+        <button class="btn-primary big" id="btn-start" type="button">开始</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 单人答题 ================= -->
+  <section id="view-solo" class="view hidden">
+    <div class="play-bar">
+      <button class="ghost-btn" id="soloQuit" type="button">← 退出</button>
+      <div class="play-progress">
+        <div class="bar"><i id="soloBar"></i></div>
+        <span id="soloProg">1 / 10</span>
+      </div>
+      <div class="play-score"><b id="soloScore">0</b><small>分</small></div>
+    </div>
+
+    <div class="card q-card">
+      <div class="q-meta" id="soloMeta"></div>
+      <div class="q-text" id="soloQ"></div>
+      <div class="options" id="soloOptions"></div>
+      <div class="answer-box hidden" id="soloAnswer"></div>
+    </div>
+
+    <div class="play-foot">
+      <button class="btn-primary big" id="soloNext" type="button" disabled>下一题</button>
+    </div>
+  </section>
+
+  <!-- ================= 双人 PK ================= -->
+  <section id="view-pk" class="view hidden">
+    <div class="play-bar pk-bar">
+      <button class="ghost-btn" id="pkQuit" type="button">← 退出</button>
+      <div class="pk-heading">双人同屏 PK</div>
+      <div class="pk-timer" id="pkTimer">00:00</div>
+    </div>
+    <div class="pk-arena" id="pkArena">
+      <article class="pk-panel p0" id="pkPanel0"></article>
+      <div class="pk-vs" aria-hidden="true">VS</div>
+      <article class="pk-panel p1" id="pkPanel1"></article>
+    </div>
+    <p class="pk-tip">左右两边各自独立作答，答对 +10 分；双方都答完自动结算。手机竖屏会自动改为上下两块。</p>
+  </section>
+
+  <!-- ================= 结算 ================= -->
+  <section id="view-result" class="view hidden">
+    <div class="result-hero" id="resultHero"></div>
+    <div class="card" id="resultSummary"></div>
+    <div class="card">
+      <h3 class="card-title">单元掌握情况</h3>
+      <div id="resultUnits"></div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">逐题回顾</h3>
+      <div id="resultDetail"></div>
+    </div>
+    <div class="result-actions">
+      <button class="btn-primary big" id="btn-again" type="button">再来一组</button>
+      <button class="btn-secondary big" id="btn-result-home" type="button">返回主页</button>
+    </div>
+  </section>
+
+  <!-- ================= 知识清单 ================= -->
+  <section id="view-bank" class="view hidden">
+    <div class="page-head">
+      <button class="back-btn" data-home type="button">← 返回</button>
+      <h2>知识清单</h2>
+      <p class="muted">按教材单元整理的核心知识点；搜索关键词可以快速定位</p>
+    </div>
+    <div class="card">
+      <input id="bankSearch" class="search" type="search" placeholder="搜索：秦岭—淮河、辛亥革命、宪法、新发展理念……" autocomplete="off">
+      <div class="chips" id="bankSubjects"></div>
+      <div class="chips book-chips" id="bankBooks"></div>
+      <div id="bankList" class="bank-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= 错题本 ================= -->
+  <section id="view-wrong" class="view hidden">
+    <div class="page-head">
+      <button class="back-btn" data-home type="button">← 返回</button>
+      <h2>错题本</h2>
+      <p class="muted">答错自动收录；重练时答对一次即移出</p>
+    </div>
+    <div id="wrongBody"></div>
+  </section>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">确认</h3>
+      <p id="modalText"></p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="modalCancel" type="button">取消</button>
+        <button class="btn-primary" id="modalOk" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/meta.js"></script>
+<script src="assets/bank.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
